@@ -29,8 +29,9 @@ Arm7 patching is similar to normal Arm9 patching, but there are important differ
 3. IPC
 
    IPC can be accomplished by following these notes by Nov: https://github.com/UsernameFodder/pmdsky-debug/issues/20<br/>
-   There's also the [FifoHooks](https://github.com/adakite1/Asm-patches/tree/master/FifoHooks) patch, which patches both arm7 and arm9 for you, providing a simple callback system via channel 0x12.
-   Note: if two patches ever patch the same IPC channel number, they can no longer be compatible, and the hooks used to register the event listeners for these channels also need to be unique between the two patches as well since callbacks need to be registered at runtime. This is why `FifoHooks` exists, it provides a way for multiple patches to utilize one channel in an easy way.
+   There's also the [FifoHooks](https://github.com/adakite1/Asm-patches/tree/master/FifoHooks) patch, which patches both arm7 and arm9 for you, providing a simple callback system via channel 0x12.<br/>
+
+   Note: if two patches ever patch the same IPC channel number, they can no longer be compatible, and the hooks used to register the event listeners for these channels also need to be unique between the two patches as well since callbacks need to be registered at runtime. This is why `FifoHooks` exists, providing a way for multiple patches to utilize one channel in an easy way.
 
    There are also some important things to take into consideration when using the IPC:
 
